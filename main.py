@@ -22,7 +22,11 @@ app = get_fast_api_app(
 @app.get("/health")
 def health():
     """Health check endpoint for container and deployment verification."""
-    return {"status": "ok"}
+    return {
+        "status": "ok",
+        "version": "v2.0",
+        "service": "AuditPilot Multi-Agent Copilot"
+    }
 
 
 if __name__ == "__main__":
