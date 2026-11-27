@@ -13,7 +13,7 @@ echo "Deploying build number: $BUILD_NUM to AWS region: $AWS_REGION"
 
 # Locate running app server instance
 ID=$(aws ec2 describe-instances --region "$AWS_REGION" \
-  --filters Name=tag:Name,Values=auditpilot_app Name=instance-state-name,Values=running \
+  --filters Name=tag:Name,Values=auditpilot_app,auditpilot-app Name=instance-state-name,Values=running \
   --query 'Reservations[0].Instances[0].InstanceId' --output text)
 
 if [ -z "$ID" ] || [ "$ID" = "None" ]; then
