@@ -23,10 +23,16 @@ fi
 
 echo "Found running app server instance: $ID"
 
+ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
+REGISTRY="${ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
+IMAGE="${REGISTRY}/auditpilot:${BUILD_NUM}"
+
+DEPLOY_CMD="if [ -f /opt/deploy.sh ]; then bash /opt/deploy.sh; elif [ -f /opt/auditpilot/deploy.sh ]; then bash /opt/auditpilot/deploy.sh; else aws ecr get-login-password --region $AWS_REGION | docker login --username AWS --password-stdin $REGISTRY && docker pull $IMAGE && (docker stop auditpilot app 2>/dev/null || true) && (docker rm auditpilot app 2>/dev/null || true) && docker run -d --name auditpilot --restart unless-stopped -p 80:8080 $IMAGE; fi"
+
 # Send deploy command via AWS Systems Manager RunShellScript
 CMD=$(aws ssm send-command --region "$AWS_REGION" --instance-ids "$ID" \
   --document-name AWS-RunShellScript \
-  --parameters commands="/opt/auditpilot/deploy.sh $BUILD_NUM" \
+  --parameters commands="$DEPLOY_CMD" \
   --query Command.CommandId --output text)
 
 echo "Dispatched SSM Command: $CMD. Awaiting execution status..."
