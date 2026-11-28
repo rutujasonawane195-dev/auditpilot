@@ -20,7 +20,7 @@ AUDIT CONSTRAINTS:
 
 vendor_agent = Agent(
     name="vendor_agent",
-    model=os.environ.get("GEMINI_MODEL", "gemini-3.8-flash"),
+    model=os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite"),
     description="Audits vendor master data for ghost vendors lacking tax IDs and employee-vendor bank account collisions.",
     instruction=VENDOR_INSTRUCTION,
     tools=[

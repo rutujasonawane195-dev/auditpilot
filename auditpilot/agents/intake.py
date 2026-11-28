@@ -31,7 +31,7 @@ CRITICAL RULES:
 
 intake_agent = Agent(
     name="intake_agent",
-    model=os.environ.get("GEMINI_MODEL", "gemini-3.8-flash"),
+    model=os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite"),
     description="Validates ledger structure and reconciles trial balance before specialist audit analysis.",
     instruction=INTAKE_INSTRUCTION,
     tools=[load_ledger, check_trial_balance],

@@ -28,7 +28,7 @@ MANDATORY EVIDENCE CONSTRAINTS:
 
 policy_agent = Agent(
     name="policy_agent",
-    model=os.environ.get("GEMINI_MODEL", "gemini-3.8-flash"),
+    model=os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite"),
     description="Cross-examines transactions against the corporate financial approval policy using TF-IDF clause retrieval.",
     instruction=POLICY_INSTRUCTION,
     tools=[

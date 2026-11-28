@@ -21,7 +21,7 @@ CRITICAL CONSTRAINTS:
 
 report_agent = Agent(
     name="report_agent",
-    model=os.environ.get("GEMINI_MODEL", "gemini-3.8-flash"),
+    model=os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite"),
     description="Synthesizes confirmed findings into an executive audit memorandum (DRAFT) and facilitates human sign-off (FINAL).",
     instruction=REPORT_INSTRUCTION,
     tools=[generate_audit_memo, approve_audit_memo],

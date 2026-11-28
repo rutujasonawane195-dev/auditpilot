@@ -22,7 +22,7 @@ AUDIT CONSTRAINTS:
 
 ratio_agent = Agent(
     name="ratio_agent",
-    model=os.environ.get("GEMINI_MODEL", "gemini-3.8-flash"),
+    model=os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite"),
     description="Computes financial statement ratios (liquidity, profitability, leverage) and identifies anomalous reporting periods.",
     instruction=RATIO_INSTRUCTION,
     tools=[ratio_table],

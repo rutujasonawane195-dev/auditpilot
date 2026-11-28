@@ -32,7 +32,7 @@ SECURITY CONSTRAINTS:
 
 anomaly_agent = Agent(
     name="anomaly_agent",
-    model=os.environ.get("GEMINI_MODEL", "gemini-3.8-flash"),
+    model=os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite"),
     description="Detects journal entry anomalies including duplicates, split payments, Sunday postings, and self-approvals.",
     instruction=ANOMALY_INSTRUCTION,
     tools=[
